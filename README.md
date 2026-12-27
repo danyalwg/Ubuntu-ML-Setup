@@ -1,28 +1,26 @@
-# Ubuntu Setup for Deep Learning and Machine Learning on NVIDIA Systems
+# Ubuntu ML Setup
 
-This guide provides an **extremely in-depth**, step-by-step walkthrough for configuring an Ubuntu system for deep learning and machine learning tasks using NVIDIA hardware. All installations are performed system-wide (i.e., no virtual environments), so please be aware that these changes affect your entire system. It is recommended to back up your system or create a restore point before proceeding.
+Historical notes for an NVIDIA workstation covering the driver, CUDA, cuDNN and Python frameworks. Check each version against your Ubuntu release and GPU before changing system packages. Back up the system first.
 
-> **Disclaimer:** Installing packages system-wide may lead to conflicts or stability issues over time. This guide is intended for users who prefer or require a global setup.
-
----
+Start by recording `lsb_release -a`, `nvidia-smi` and `python3 --version`. If the GPU already works, keep the output for comparison before changing any drivers.
 
 ## Table of Contents
 
-1. [Prerequisites](#prerequisites)
-2. [System Update and Upgrade](#system-update-and-upgrade)
-3. [NVIDIA Drivers and CUDA Toolkit](#nvidia-drivers-and-cuda-toolkit)
-4. [Global Python Installation and Essential Packages](#global-python-installation-and-essential-packages)
-5. [Machine Learning and Data Processing Libraries](#machine-learning-and-data-processing-libraries)
-6. [Deep Learning Frameworks](#deep-learning-frameworks)
-    - [TensorFlow (GPU-enabled)](#tensorflow-gpu)
-    - [PyTorch (with CUDA support)](#pytorch-cuda)
+1. [Prerequisites](#1-prerequisites)
+2. [System Update and Upgrade](#2-system-update-and-upgrade)
+3. [NVIDIA Drivers and CUDA Toolkit](#3-nvidia-drivers-and-cuda-toolkit)
+4. [Global Python Installation and Essential Packages](#4-global-python-installation-and-essential-packages)
+5. [Machine Learning and Data Processing Libraries](#5-machine-learning-and-data-processing-libraries)
+6. [Deep Learning Frameworks](#6-deep-learning-frameworks)
+    - [TensorFlow (GPU-enabled)](#tensorflow-gpu-enabled)
+    - [PyTorch (with CUDA support)](#pytorch-with-cuda-support)
     - [TensorFlow-TensorRT Integration](#tensorflow-tensorrt-integration)
     - [PyTorch-TensorRT Integration](#pytorch-tensorrt-integration)
-7. [cuDNN Installation](#cudnn-installation)
-8. [TensorRT Installation](#tensorrt-installation)
-9. [Profiling and Debugging Tools](#profiling-and-debugging-tools)
-10. [Verification and Testing](#verification-and-testing)
-11. [Troubleshooting and Further Resources](#troubleshooting-and-further-resources)
+7. [cuDNN Installation](#7-cudnn-installation)
+8. [TensorRT Installation](#8-tensorrt-installation)
+9. [Profiling and Debugging Tools](#9-profiling-and-debugging-tools)
+10. [Verification and Testing](#10-verification-and-testing)
+11. [Troubleshooting and Further Resources](#11-troubleshooting-and-further-resources)
 
 ---
 
